@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-23
+
 ### Fixed
 
 - Publishing Javadoc failed because the credentials persisted by `actions/checkout` took precedence over the Javadoc push token.
@@ -536,7 +538,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Gradle helpers for Fabric and Forge projects.
 - CI workflows.
 
-[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.1...HEAD
+[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.2...HEAD
+[1.8.2]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/refinedmods/refinedarchitect/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/refinedmods/refinedarchitect/compare/v1.7.0...v1.7.1
