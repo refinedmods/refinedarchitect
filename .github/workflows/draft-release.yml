@@ -37,12 +37,12 @@ jobs:
       - name: Get latest version from changelog
         if: ${{ github.event.inputs.version-number-override == '' }}
         id: changelog
-        uses: mindsers/changelog-reader-action@v2
+        uses: mindsers/changelog-reader-action@1faaf50aa09d5793d9a100819973df801febfb31 # v2.4.0
         with:
           path: ./CHANGELOG.md
       - name: Get version number to release (Semver)
         if: ${{ github.event.inputs.version-number-override == '' }}
-        uses: cbrgm/semver-bump-action@v1
+        uses: cbrgm/semver-bump-action@7af850c1871d63f01a86a4fdb0c27a0b300e9cef # v1.0.56
         id: bump-semver
         with:
           current-version: ${{ steps.changelog.outputs.version }}
@@ -61,7 +61,7 @@ jobs:
           version: ${{ env.VERSION }}
           tag: v${{ env.VERSION }}
       - name: Commit and push changes
-        uses: EndBug/add-and-commit@v11
+        uses: EndBug/add-and-commit@cc9c08ba6c8df3b93a8f2db63e89b98368ae2ae8 # v11.1.1
         with:
           add: 'CHANGELOG.md'
           default_author: github_actor

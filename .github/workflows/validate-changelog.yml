@@ -17,12 +17,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
       - name: Validate if changelog is valid
-        uses: mindsers/changelog-reader-action@v2
+        uses: mindsers/changelog-reader-action@1faaf50aa09d5793d9a100819973df801febfb31 # v2.4.0
         with:
           path: ./CHANGELOG.md
           validation_level: ${{ inputs.validation-level }}
           validation_depth: ${{ inputs.validation-depth }}
       - name: Validate if changelog is updated
-        uses: dangoslen/changelog-enforcer@v3.7.0
+        uses: dangoslen/changelog-enforcer@8b5e9dc3121363bb7c0115f8533404d92af382de # v3.7.0
         with:
           skipLabels: 'skip-changelog'
