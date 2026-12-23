@@ -3,20 +3,57 @@ on: [ pull_request, workflow_call ]
 jobs:
   branch-name:
     runs-on: ubuntu-latest
+    env:
+      BRANCH_NAME: ${{ github.event.pull_request.head.ref || github.ref_name }}
     steps:
       - name: Validate if branch name is valid
         if: (!startsWith(github.event.pull_request.head.ref, 'release/')) && (!startsWith(github.event.pull_request.head.ref, 'hotfix/')) && github.event.pull_request.head.ref != 'crowdin-translations'
-        uses: deepakputhraya/action-branch-name@5f1cc199284b75145ec2d13434422e6987cf6af8
-        with:
-          regex: '^([a-z])+\/(GH-\d*|NO-ISSUE)\/([a-z-])+$'
-          allowed_prefixes: 'build,chore,ci,docs,feat,fix,perf,refactor,revert,style,test'
-          ignore: main,develop
-          min_length: 5
-          max_length: 50
+        shell: bash
+        env:
+          REGEX: '^([a-z])+\/(GH-\d*|NO-ISSUE)\/([a-z-])+$'
+          ALLOWED_PREFIXES: 'build,chore,ci,docs,feat,fix,perf,refactor,revert,style,test'
+          IGNORE: 'main,develop'
+          MIN_LENGTH: 5
+          MAX_LENGTH: 50
+        run: &validate |
+          echo "Branch name: $BRANCH_NAME"
+          IFS=',' read -ra ignored <<< "$IGNORE"
+          for name in "${ignored[@]}"; do
+            if [[ "$BRANCH_NAME" == "$name" ]]; then
+              echo "Skipping checks since $BRANCH_NAME is in the ignored list - $IGNORE"
+              exit 0
+            fi
+          done
+          if ! printf '%s' "$BRANCH_NAME" | grep -qP -- "$REGEX"; then
+            echo "::error::Branch $BRANCH_NAME failed to pass match regex - $REGEX"
+            exit 1
+          fi
+          if [[ -n "$ALLOWED_PREFIXES" ]]; then
+            IFS=',' read -ra prefixes <<< "$ALLOWED_PREFIXES"
+            matched=false
+            for prefix in "${prefixes[@]}"; do
+              if [[ "$BRANCH_NAME" == "$prefix"* ]]; then
+                matched=true
+              fi
+            done
+            if [[ "$matched" != true ]]; then
+              echo "::error::Branch $BRANCH_NAME did not match any of the prefixes - $ALLOWED_PREFIXES"
+              exit 1
+            fi
+          fi
+          if [[ -n "$MIN_LENGTH" && ${#BRANCH_NAME} -lt $MIN_LENGTH ]]; then
+            echo "::error::Branch $BRANCH_NAME is smaller than min length specified - $MIN_LENGTH"
+            exit 1
+          fi
+          if [[ -n "$MAX_LENGTH" && ${#BRANCH_NAME} -gt $MAX_LENGTH ]]; then
+            echo "::error::Branch $BRANCH_NAME is greater than max length specified - $MAX_LENGTH"
+            exit 1
+          fi
       - name: Validate if release or hotfix branch name is valid
         if: startsWith(github.event.pull_request.head.ref, 'release/') || startsWith(github.event.pull_request.head.ref, 'hotfix/')
-        uses: deepakputhraya/action-branch-name@5f1cc199284b75145ec2d13434422e6987cf6af8
-        with:
-          regex: '^([a-z])+\/(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
-          allowed_prefixes: 'release,hotfix'
-          ignore: main,develop
+        shell: bash
+        env:
+          REGEX: '^([a-z])+\/(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$'
+          ALLOWED_PREFIXES: 'release,hotfix'
+          IGNORE: 'main,develop'
+        run: *validate

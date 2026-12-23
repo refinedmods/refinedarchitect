@@ -26,7 +26,7 @@ jobs:
         run: |
           echo "RELEASE_VERSION=${{ inputs.version }}" >> $GITHUB_ENV
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
       - name: Setup Java
@@ -34,7 +34,7 @@ jobs:
       # https://docs.sonarqube.org/latest/analysis/github-integration/
       - name: Cache SonarQube packages
         if: ${{ inputs.sonarqube == true }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.sonar/cache
           key: ${{ runner.os }}-sonar
@@ -55,12 +55,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
       - name: Publish test report
-        uses: mikepenz/action-junit-report@v4
+        uses: mikepenz/action-junit-report@v6
         if: always()
         with:
           report_paths: '**/build/test-results/test/TEST-*.xml'
       - name: Publish Checkstyle report
-        uses: Juuxel/publish-checkstyle-report@v1
+        uses: Juuxel/publish-checkstyle-report@v3
         if: ${{ failure() }}
         with:
           reports: |
@@ -70,7 +70,7 @@ jobs:
         run: ./gradlew pitest
       - name: Upload build artifacts
         if: ${{ runner.os == 'Linux' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Artifacts
           path: '**/build/libs/'

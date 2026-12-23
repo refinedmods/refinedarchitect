@@ -43,7 +43,7 @@ jobs:
       version: ${{ env.RELEASE_VERSION }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Extract version from release branch name
         if: startsWith(github.event.pull_request.head.ref, 'release/')
         run: |
@@ -65,7 +65,7 @@ jobs:
       changelog: ${{ steps.changelog_reader.outputs.changes }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Extract changelog
         id: changelog_reader
         uses: mindsers/changelog-reader-action@v2
@@ -92,7 +92,7 @@ jobs:
       RELEASE_VERSION: ${{ needs.extract-version-number.outputs.version }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
       - name: Publish to Maven
@@ -111,7 +111,7 @@ jobs:
       RELEASE_VERSION: ${{ needs.extract-version-number.outputs.version }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
       - name: Build documentation
@@ -133,11 +133,11 @@ jobs:
       release-url: ${{ steps.gh_release.outputs.url }}
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: Artifacts
       - name: Deploy to GitHub Releases
-        uses: softprops/action-gh-release@v0.1.15
+        uses: softprops/action-gh-release@v3
         id: gh_release
         with:
           body: ${{ needs.extract-changelog.outputs.changelog }}
@@ -158,7 +158,7 @@ jobs:
       CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
       - name: Deploy to CurseForge
@@ -175,7 +175,7 @@ jobs:
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
       - name: Deploy to Modrinth
@@ -192,7 +192,7 @@ jobs:
       PROJECT_NAME: ${{ inputs.project-name }}
     steps:
       - name: Announce to Discord
-        uses: Ilshidur/action-discord@0.3.2
+        uses: Ilshidur/action-discord@0.4.0
         with:
           args: '{{ PROJECT_NAME }} v{{ RELEASE_VERSION }} has been released! {{ RELEASE_URL }}'
         env:
@@ -205,7 +205,7 @@ jobs:
       (startsWith(github.event.pull_request.head.ref, 'release/') || startsWith(github.event.pull_request.head.ref, 'hotfix/'))
     steps:
       - name: Create PR for merging main back into develop
-        uses: thomaseizinger/create-pull-request@52baa147b387effeeb9cf04e121227dbfb74994e
+        uses: thomaseizinger/create-pull-request@955adb4634198898bc24dca0468514c63a8fc98d # 1.4.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITFLOW_PUSH_TOKEN }}
         with:

@@ -15,7 +15,7 @@ catalog {
         library("apiguardian", "org.apiguardian", "apiguardian-api").versionRef(apiGuardian)
 
         // See: https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api
-        val junit = version("junit", "6.1.1")
+        val junit = version("junit", "6.1.3")
         library("junit-api", "org.junit.jupiter", "junit-jupiter-api").versionRef(junit)
         library("junit-engine", "org.junit.jupiter", "junit-jupiter-engine").versionRef(junit)
         library("junit-params", "org.junit.jupiter", "junit-jupiter-params").versionRef(junit)
@@ -25,15 +25,15 @@ catalog {
         library("assertj", "org.assertj", "assertj-core").versionRef(assertJ)
 
         // See: https://mvnrepository.com/artifact/org.mockito/mockito-core
-        val mockito = version("mockito", "5.23.0")
+        val mockito = version("mockito", "5.25.0")
         library("mockito", "org.mockito", "mockito-core").versionRef(mockito)
 
         // See: https://mvnrepository.com/artifact/nl.jqno.equalsverifier/equalsverifier
-        val equalsVerifier = version("equalsverifier", "4.5")
+        val equalsVerifier = version("equalsverifier", "4.5.2")
         library("equalsverifier", "nl.jqno.equalsverifier", "equalsverifier").versionRef(equalsVerifier)
 
         // See: https://www.curseforge.com/minecraft/mc-mods/cloth-config/files
-        val clothConfig = version("cloth-config-fabric", "26.1.154")
+        val clothConfig = version("cloth-config-fabric", "26.1.170")
         library("cloth-config", "me.shedaniel.cloth", "cloth-config-fabric").versionRef(clothConfig)
 
         // See: https://github.com/TechReborn/Energy?tab=readme-ov-file#including-the-api-in-your-project
@@ -41,8 +41,8 @@ catalog {
         val energy = version("teamreborn-energy", "5.0.0")
         library("teamreborn-energy", "teamreborn", "energy").versionRef(energy)
 
-        // See: https://modrinth.com/mod/modmenu
-        val modmenu = version("modmenu", "18.0.0")
+        // See: https://modrinth.com/mod/modmenu/versions
+        val modmenu = version("modmenu", "18.0.2")
         library("modmenu", "com.terraformersmc", "modmenu").versionRef(modmenu)
     }
 }
