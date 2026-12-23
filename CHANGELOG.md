@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Removed usage of the deprecated `by getting` Kotlin DSL property delegate, which is scheduled for removal in Gradle 10.
+
 ## [1.8.0] - 2026-12-23
 
 ### Changed
