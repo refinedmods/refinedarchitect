@@ -112,6 +112,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # The GITHUB_TOKEN credentials that checkout persists would override JAVADOC_PUSH_TOKEN when pushing to refinedmods/javadoc.
+          persist-credentials: false
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
       - name: Build documentation

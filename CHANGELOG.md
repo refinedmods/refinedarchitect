@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Publishing Javadoc failed because the credentials persisted by `actions/checkout` took precedence over the Javadoc push token.
+
 ## [1.8.1] - 2026-12-23
 
 ### Fixed
