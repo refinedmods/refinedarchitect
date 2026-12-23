@@ -34,8 +34,8 @@ open class BaseExtension(private val project: Project) {
         if (options.curseForge != null || options.modrinth != null) {
             project.plugins.apply(MppPlugin::class)
             project.extensions.getByType(ModPublishExtension::class).apply {
-                val jar by project.tasks.getting(Jar::class)
-                file.set(jar.archiveFile)
+                val jar = project.tasks.named<Jar>("jar")
+                file.set(jar.flatMap { it.archiveFile })
                 val isNeoForge = project.pluginManager.hasPlugin("net.neoforged.moddev")
                 if (isNeoForge) {
                     modLoaders.add("NeoForge")
