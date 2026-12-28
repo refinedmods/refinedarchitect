@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The Java version used by the build and publish release workflows is now configurable with the `java-version` input (default: 25).
+
 ## [1.8.2] - 2026-12-23
 
 ### Fixed
