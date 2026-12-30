@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-30
+
 ### Changed
 
 - The website is rebuilt after the release is published to CurseForge and Modrinth, instead of right after the GitHub
@@ -559,7 +561,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Gradle helpers for Fabric and Forge projects.
 - CI workflows.
 
-[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v1.9.0...HEAD
+[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/refinedmods/refinedarchitect/compare/v1.9.0...v2.0.0
 [1.9.0]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.0...v1.8.1
