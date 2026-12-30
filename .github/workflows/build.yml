@@ -2,6 +2,10 @@ name: Build
 on:
   workflow_call:
     inputs:
+      java-version:
+        required: false
+        type: string
+        default: '25'
       version:
         required: false
         type: string
@@ -31,6 +35,8 @@ jobs:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
       - name: Setup Java
         uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
+        with:
+          java-version: ${{ inputs.java-version }}
       # https://docs.sonarqube.org/latest/analysis/github-integration/
       - name: Cache SonarQube packages
         if: ${{ inputs.sonarqube == true }}
