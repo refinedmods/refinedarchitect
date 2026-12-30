@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-30
+
 ### Added
 
 - The Java version used by the build and publish release workflows is now configurable with the `java-version` input (default: 25).
@@ -546,7 +548,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Gradle helpers for Fabric and Forge projects.
 - CI workflows.
 
-[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.2...HEAD
+[unreleased]: https://github.com/refinedmods/refinedarchitect/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.2...v1.9.0
 [1.8.2]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.1...v1.8.2
 [1.8.1]: https://github.com/refinedmods/refinedarchitect/compare/v1.8.0...v1.8.1
 [1.8.0]: https://github.com/refinedmods/refinedarchitect/compare/v1.7.1...v1.8.0
