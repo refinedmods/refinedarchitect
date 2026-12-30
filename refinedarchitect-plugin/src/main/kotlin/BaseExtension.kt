@@ -100,10 +100,6 @@ open class BaseExtension(private val project: Project) {
         project.dependencies.add("testRuntimeOnly", "org.junit.platform:junit-platform-launcher")
     }
 
-    fun javadoc() {
-        project.extra["refinedarchitect_javadoc"] = true
-    }
-
     private fun enableMavenPublishing() {
         project.extensions.getByType<PublishingExtension>().apply {
             repositories {

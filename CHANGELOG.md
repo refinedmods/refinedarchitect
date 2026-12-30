@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- Javadoc publishing: the `javadoc` input of the publish release workflow, the `javadoc()` function of the plugin
+  extension and the `javadocAggregate` task.
+
 ## [1.9.0] - 2026-12-30
 
 ### Added
