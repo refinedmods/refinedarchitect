@@ -29,10 +29,6 @@ on:
         required: false
         type: boolean
         default: false
-      javadoc:
-        required: false
-        type: boolean
-        default: true
       gametests:
         required: false
         type: boolean
@@ -113,34 +109,6 @@ jobs:
           CREEPERHOST_MAVEN_USERNAME: ${{ secrets.CREEPERHOST_MAVEN_USERNAME }}
           CREEPERHOST_MAVEN_TOKEN: ${{ secrets.CREEPERHOST_MAVEN_TOKEN }}
 
-  publish-javadoc:
-    name: Publish Javadoc
-    runs-on: ubuntu-latest
-    needs: [ build, extract-version-number ]
-    if: ${{ inputs.javadoc == true }}
-    env:
-      RELEASE_VERSION: ${{ needs.extract-version-number.outputs.version }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          # The GITHUB_TOKEN credentials that checkout persists would override JAVADOC_PUSH_TOKEN when pushing to refinedmods/javadoc.
-          persist-credentials: false
-      - name: Setup Java
-        uses: refinedmods/refinedarchitect/.github/actions/setup-java@develop
-        with:
-          java-version: ${{ inputs.java-version }}
-      - name: Build documentation
-        run: ./gradlew javadocAggregate
-      - name: Publish documentation
-        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
-        with:
-          branch: gh-pages
-          folder: build/docs/javadoc
-          target-folder: ${{ github.event.repository.name }}
-          token: ${{ secrets.JAVADOC_PUSH_TOKEN }}
-          repository-name: refinedmods/javadoc
-
   deploy-github-releases:
     name: Deploy to GitHub Releases
     runs-on: ubuntu-latest
@@ -203,8 +171,8 @@ jobs:
 
   notify-website:
     name: Notify website
-    needs: deploy-github-releases
-    if: ${{ inputs.website-slug != '' }}
+    needs: [ deploy-github-releases, deploy-curseforge, deploy-modrinth ]
+    if: ${{ !cancelled() && inputs.website-slug != '' && needs.deploy-github-releases.result == 'success' }}
     uses: ./.github/workflows/notify-website.yml
     secrets: inherit
 
