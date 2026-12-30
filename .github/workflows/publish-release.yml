@@ -37,6 +37,10 @@ on:
         required: false
         type: boolean
         default: false
+      website-slug:
+        required: false
+        type: string
+        default: ''
 jobs:
   extract-version-number:
     name: Extract version number
@@ -197,22 +201,52 @@ jobs:
       - name: Deploy to Modrinth
         run: ./gradlew --no-configuration-cache publishModrinth
 
+  notify-website:
+    name: Notify website
+    needs: deploy-github-releases
+    if: ${{ inputs.website-slug != '' }}
+    uses: ./.github/workflows/notify-website.yml
+    secrets: inherit
+
   announce-discord:
     name: Announce to Discord
     runs-on: ubuntu-latest
-    needs: [ deploy-github-releases, extract-version-number ]
-    if: ${{ inputs.announce == true }}
+    timeout-minutes: 10
+    needs: [ deploy-github-releases, extract-version-number, notify-website ]
+    if: ${{ !cancelled() && inputs.announce == true && needs.deploy-github-releases.result == 'success' }}
     env:
       RELEASE_VERSION: ${{ needs.extract-version-number.outputs.version }}
       RELEASE_URL: ${{ needs.deploy-github-releases.outputs.release-url }}
       PROJECT_NAME: ${{ inputs.project-name }}
     steps:
+      - name: Wait for release page on website
+        id: release-page
+        env:
+          WEBSITE_SLUG: ${{ inputs.website-slug }}
+          NOTIFY_WEBSITE_RESULT: ${{ needs.notify-website.result }}
+        run: |
+          ANNOUNCE_URL="$RELEASE_URL"
+          if [ -n "$WEBSITE_SLUG" ] && [ "$NOTIFY_WEBSITE_RESULT" = "success" ]; then
+            PAGE_URL="https://refinedmods.com/$WEBSITE_SLUG/releases/v$RELEASE_VERSION.html"
+            for ATTEMPT in $(seq 1 15); do
+              if curl -sfI -o /dev/null "$PAGE_URL?attempt=$ATTEMPT"; then
+                ANNOUNCE_URL="$PAGE_URL"
+                break
+              fi
+              sleep 20
+            done
+            if [ "$ANNOUNCE_URL" != "$PAGE_URL" ]; then
+              echo "::warning::$PAGE_URL did not appear in time, announcing the GitHub release instead"
+            fi
+          fi
+          echo "url=$ANNOUNCE_URL" >> "$GITHUB_OUTPUT"
       - name: Announce to Discord
         uses: Ilshidur/action-discord@d2594079a10f1d6739ee50a2471f0ca57418b554 # 0.4.0
         with:
-          args: '{{ PROJECT_NAME }} v{{ RELEASE_VERSION }} has been released! {{ RELEASE_URL }}'
+          args: '{{ PROJECT_NAME }} v{{ RELEASE_VERSION }} has been released! {{ ANNOUNCE_URL }}'
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          ANNOUNCE_URL: ${{ steps.release-page.outputs.url }}
 
   sync-develop:
     name: Sync develop
