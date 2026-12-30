@@ -7,6 +7,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The website is rebuilt after the release is published to CurseForge and Modrinth, instead of right after the GitHub
+  release, so that the release page shows the CurseForge and Modrinth downloads. A failed CurseForge or Modrinth
+  deploy doesn't stop the website from being rebuilt.
+
 ### Removed
 
 - Javadoc publishing: the `javadoc` input of the publish release workflow, the `javadoc()` function of the plugin

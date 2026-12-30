@@ -171,8 +171,8 @@ jobs:
 
   notify-website:
     name: Notify website
-    needs: deploy-github-releases
-    if: ${{ inputs.website-slug != '' }}
+    needs: [ deploy-github-releases, deploy-curseforge, deploy-modrinth ]
+    if: ${{ !cancelled() && inputs.website-slug != '' && needs.deploy-github-releases.result == 'success' }}
     uses: ./.github/workflows/notify-website.yml
     secrets: inherit
 
